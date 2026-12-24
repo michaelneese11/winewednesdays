@@ -1,3 +1,54 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#571d36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wine Wednesdays"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Your shared wine journal. Every bottle, both opinions."><link rel="icon" href="./favicon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><title>Wine Wednesdays</title>  <script type="module" crossorigin src="./assets/index-CfcmvMQG.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DBJwFxe_.css">
-</head><body><div id="root"></div><script src="./config.js"></script></body></html>
+</head><body><div id="root"></div><script src="./config.js"></script>
+<script>
+(function () {
+  function installBackupButton() {
+    const strip = document.querySelector('.account-strip');
+    if (!strip || document.getElementById('wine-backup-button')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'wine-backup-button';
+    button.textContent = 'Back up wines';
+    button.style.cssText = 'font:inherit;color:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;padding:4px;';
+    button.addEventListener('click', async function () {
+      button.disabled = true;
+      try {
+        const saved = localStorage.getItem('wine-wednesdays-local-v2');
+        let wines;
+        if (saved !== null) {
+          wines = JSON.parse(saved);
+        } else {
+          const response = await fetch('./wines.json', {cache:'no-store'});
+          if (!response.ok) throw new Error('Could not read the original wine history.');
+          wines = await response.json();
+        }
+        if (!Array.isArray(wines)) throw new Error('Wine history could not be read.');
+        const filename = 'wine-wednesdays-backup-' + new Date().toISOString().replace(/[:.]/g,'-') + '.json';
+        const file = new File([JSON.stringify(wines, null, 2)], filename, {type:'application/json'});
+        if (navigator.canShare && navigator.canShare({files:[file]})) {
+          try {
+            await navigator.share({files:[file], title:'Wine Wednesdays backup'});
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      } catch (error) {
+        alert('Backup not saved: ' + error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    strip.appendChild(button);
+  }
+  const observer = new MutationObserver(installBackupButton);
+  observer.observe(document.getElementById('root'), {childList:true, subtree:true});
+  installBackupButton();
+})();
+</script></body></html>
