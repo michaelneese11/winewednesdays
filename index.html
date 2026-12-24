@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#571d36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wine Wednesdays"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Your shared wine journal. Every bottle, both opinions."><link rel="icon" href="./favicon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><title>Wine Wednesdays</title>  <script type="module" crossorigin src="./assets/index-CfcmvMQG.js"></script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#571d36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wine Wednesdays"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Your shared wine journal. Every bottle, both opinions."><link rel="icon" href="./favicon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><title>Wine Wednesdays</title>  <script type="module" crossorigin src="./assets/index-private-sync.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DBJwFxe_.css">
-</head><body><div id="root"></div><script src="./config.js"></script>
+</head><body><div id="root"></div><script src="./config.js?v=20261224-private"></script>
 <script>
 (function () {
   function installBackupButton() {
@@ -9,7 +9,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.id = 'wine-backup-button';
-    button.textContent = 'Back up wines';
+    button.textContent = window.WINE_CONFIG?.supabaseUrl ? 'Back up local wines' : 'Back up wines';
     button.style.cssText = 'font:inherit;color:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;padding:4px;';
     button.addEventListener('click', async function () {
       button.disabled = true;
