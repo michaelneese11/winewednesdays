@@ -1,2 +1,2 @@
-// Browser-safe project settings only. Never put a service-role or secret key here.
-window.WINE_CONFIG = { supabaseUrl: '', supabasePublishableKey: '' };
+// Browser-safe settings. All wine data access is restricted by Supabase RLS and authentication.
+window.WINE_CONFIG = {"supabaseUrl":"https://tpeguaioqlwjwauwrsqx.supabase.co","supabasePublishableKey":"sb_publishable_dPX_MZ3DNGPy4yeYGQE-GA_qMpVcHFD"};
