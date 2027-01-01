@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#571d36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wine Wednesdays"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Your shared wine journal. Every bottle, both opinions."><link rel="icon" href="./favicon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><title>Wine Wednesdays</title>  <script type="module" crossorigin src="./assets/index-private-sync.js"></script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf5ed"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wine Wednesdays"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Your shared wine journal. Every bottle, both opinions."><link rel="icon" href="./favicon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><title>Wine Wednesdays</title>  <script type="module" crossorigin src="./assets/index-private-sync.js?v=modern-wine-bar-1"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DBJwFxe_.css">
 
 <!-- iPhone portrait and on-screen keyboard layout, 2026-12-31 -->
@@ -97,6 +97,101 @@
   updateViewport();
 })();
 </script>
+
+
+<style id="modern-wine-bar">
+:root{--background:#faf5ed;--foreground:#35252a;--primary:#790c30;--border:#e4d6c8;--muted:#f3eadd;--muted-foreground:#756353;--accent:#f7e9e8;--ring:#ab8245}
+body{background:#faf5ed;color:#35252a}
+header{background:#faf5edf5;border-bottom:1px solid #e8ddce;box-shadow:none}
+.brand{color:#790c30;font-family:Georgia,"Times New Roman",serif;font-size:30px;letter-spacing:-1px;font-weight:700;gap:16px}
+.brand small{color:#946b32;font-family:var(--font-sans);letter-spacing:2.3px;font-size:10px;margin-top:6px}
+.brand-icon{background:none;color:#790c30;border-radius:0;width:60px;height:58px;border-right:1px solid #b89661;padding-right:12px;box-shadow:none;flex-shrink:0}
+.account-strip{background:#f1e7d9;color:#725c4c;font-size:11px;border-bottom:1px solid #e4d6c8}
+.primary{background:#790c30;border-radius:13px;color:white;box-shadow:none;font-weight:600}
+.primary:hover,.primary:active{background:#5c0824}
+main{max-width:1050px;padding-top:20px}
+.intro{display:none}
+.install-link{color:#856c4e;margin-bottom:12px}
+.search-area{margin-bottom:12px}
+.search{background:#fffdfb;border:1px solid #e4d6c8;box-shadow:0 2px 3px #49301f06;border-radius:18px;color:#756353}
+.search input{color:#35252a}
+.search-area>p{margin:6px 0;color:#756353}
+.tonight-button{display:flex;width:100%;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;font-size:17px}
+.stats{gap:12px;padding-bottom:14px}
+.stats>div,.stats>div:first-child{background:#fffdfb;color:#790c30;border:1px solid #e4d6c8!important;box-shadow:0 2px 3px #49301f06;border-radius:16px;text-align:center;padding:15px}
+.stats span,.stats>div:first-child span{color:#675244;font-size:14px}
+.stats strong{font:700 36px/1.1 Georgia,serif;letter-spacing:-.7px;margin-top:8px}
+.stats small{color:#790c30;font:inherit;font-size:24px}
+section[aria-label="Wine type and country highlights"]{gap:14px!important;margin-bottom:14px!important}
+section[aria-label="Wine type and country highlights"] article{background:#fffdfb!important;border:1px solid #e4d6c8!important;border-radius:16px!important;padding:18px 20px!important;box-shadow:0 2px 3px #49301f06}
+section[aria-label="Wine type and country highlights"] h2{font:700 22px/1.2 Georgia,serif!important;color:#790c30!important;letter-spacing:-.5px;display:flex;align-items:center;gap:12px}
+section[aria-label="Wine type and country highlights"] h2:after{content:"";height:1px;flex:1;background:#b88b43;min-width:15px}
+section[aria-label="Wine type and country highlights"] ol{margin:10px 0!important}
+section[aria-label="Wine type and country highlights"] li{border-color:#eadfd3!important;padding:8px 0!important}
+section[aria-label="Wine type and country highlights"] li>span:first-child{display:none}
+section[aria-label="Wine type and country highlights"] li strong{color:#6f1630!important;font-size:15px!important}
+section[aria-label="Wine type and country highlights"] li span{font-weight:500!important}
+section[aria-label="Wine type and country highlights"] small,section[aria-label="Wine type and country highlights"] p{color:#756353!important}
+.rankings{gap:14px;margin-bottom:28px;align-items:start}
+.ranking,.favorites{background:#fffdfb;border:1px solid #e4d6c8;border-radius:16px;padding:0 18px;box-shadow:0 2px 3px #49301f06;min-width:0}
+.rank-head{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:62px;margin:0;list-style:none;padding:12px 0}
+.rank-head::-webkit-details-marker{display:none}
+.rank-head:after{content:"›";margin-left:auto;color:#8f6b34;font:26px Georgia,serif}
+details[open]>.rank-head:after{transform:rotate(90deg)}
+.rank-head .eyebrow{display:none}
+.rank-head h2{font:600 16px var(--font-sans);letter-spacing:0;color:#4f2731}
+.rank-head>svg,.rank-head>.dollar{order:-1;background:none;color:#a67c38;padding:0;width:24px;height:24px;border-radius:0}
+.rank-row{border-color:#eadfd3}
+.rank-row:first-child .rank-no{background:#790c30}
+.rank-no{background:#f5ede2;color:#876c4a}
+.rank-value,.score{color:#790c30}
+.rank-value small,.rank-name small,.rank-note{color:#756353}
+.rank-note{border-color:#eadfd3}
+h2,.section-head h2{font-family:Georgia,serif;color:#790c30;letter-spacing:-.5px}
+.eyebrow{color:#946b32}
+.section-head>span{background:#f1e7d9;color:#756353}
+.wine-table th{background:#f1e7d9;color:#756353}
+.wine-table td{border-color:#eadfd3}
+.wine-table tr{background:#fffdfb;border-color:#e4d6c8}
+.wine-title{color:#532535}
+.wine-table td small,.wine-note{color:#756353}
+.score{background:#f7e9e8}
+.edit{background:#faf5ed;color:#790c30;border-color:#e4d6c8}
+.wine-dialog,.install-dialog{background:#faf5ed!important}
+.wine-dialog .form-actions{background:#faf5ed!important;border-color:#e4d6c8}
+.wine-dialog [data-slot=dialog-title],.install-dialog [data-slot=dialog-title]{font-family:Georgia,serif;color:#790c30}
+.form-grid label{color:#675244}
+.form-grid input,.form-grid textarea,.form-grid [data-slot=select-trigger]{border-color:#e4d6c8;background:#fffdfb}
+.rating-fields{background:#f4e7e3}
+footer{color:#8c735c;border-color:#e4d6c8}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ab8245;outline-offset:3px}
+@media(max-width:700px){
+ header{position:relative;padding:20px 18px 16px;padding-top:calc(20px + env(safe-area-inset-top))}
+ .brand{font-size:clamp(23px,6.3vw,30px);gap:12px;letter-spacing:-.8px}
+ .brand-icon{width:51px;height:54px;padding-right:10px}
+ .brand small{font-size:9px;letter-spacing:2px}
+ main{padding:12px 16px calc(100px + env(safe-area-inset-bottom))}
+ .search{padding:14px}
+ .search-area>p{font-size:11px}
+ .stats>div{padding:13px 8px}
+ .stats strong{font-size:34px}
+ .stats small{font-size:22px}
+ .stats span{font-size:13px}
+ section[aria-label="Wine type and country highlights"]{grid-template-columns:minmax(0,1fr)!important}
+ .mobile-nav{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1px solid #e4d6c8;background:#fffdfbf5;box-shadow:none;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+ .mobile-nav button{color:#756353;min-height:52px;border-radius:12px}
+ .mobile-nav button:first-child{color:#790c30}
+ .mobile-nav .nav-add{background:#790c30;color:#fff;box-shadow:none}
+ .mobile-nav button:active{background:#f1e7d9}
+ .mobile-nav .nav-add:active{background:#5c0824}
+ .wine-table tr{background:#fffdfb;border-color:#e4d6c8;box-shadow:0 2px 3px #49301f06}
+ .rankings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ranking{padding:0 12px}
+ .ranking[open]{grid-column:1/-1}
+ .rank-head h2{font-size:13px}
+ .rank-head>svg,.rank-head>.dollar{width:20px;height:20px;flex-shrink:0}
+}
+</style>
 
 </head><body><div id="root"></div><script src="./config.js?v=20261224-private"></script>
 <script>
